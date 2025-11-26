@@ -1,4 +1,4 @@
-import java.util.concurrent.Semaphore;
+mport java.util.concurrent.Semaphore;
 
 class Buffer {
     private int dato;                     // singolo elemento condiviso (buffer a 1 slot)
@@ -36,7 +36,9 @@ class Produttore implements Runnable {
                 System.out.println("Produttore crea: " + i);
                 Thread.sleep(300);           // pausa per simulare lavoro (può lanciare InterruptedException)
             }
-        } catch (Exception e) {}           
+        } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+        }            
     }
 }
 
@@ -51,7 +53,9 @@ class Consumatore implements Runnable {
                 System.out.println("Consumatore prende: " + x);
                 Thread.sleep(500);           // pausa per simulare consumo
             }
-        } catch (Exception e) {}            
+        } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+        }          
     }
 }
 
